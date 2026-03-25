@@ -100,7 +100,7 @@ button {
   width: min(100%, var(--max-width));
   margin: 0 auto;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr;
   align-items: center;
   gap: 1rem;
   padding: 0.9rem 1.1rem;
@@ -130,13 +130,12 @@ button {
 
 .primary-nav {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   flex-wrap: wrap;
   gap: 0.35rem;
 }
 
 .primary-nav a,
-.topbar-cta,
 .menu-toggle {
   display: inline-flex;
   align-items: center;
@@ -170,12 +169,6 @@ button {
   color: var(--text);
   border-color: rgba(215, 177, 138, 0.34);
   background: rgba(215, 177, 138, 0.1);
-}
-
-.topbar-cta {
-  color: var(--text);
-  border-color: rgba(181, 111, 79, 0.36);
-  background: linear-gradient(135deg, rgba(181, 111, 79, 0.14), rgba(127, 71, 49, 0.24));
 }
 
 .menu-toggle {
@@ -221,7 +214,7 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(4rem, 8vw, 7.6rem);
+  font-size: clamp(3.8rem, 7vw, 6.6rem);
   max-width: 10ch;
 }
 
@@ -268,6 +261,19 @@ li {
   padding-top: clamp(0.35rem, 1vw, 0.9rem);
 }
 
+.home-copy {
+  max-width: 43rem;
+}
+
+.page-hero-copy {
+  max-width: 40rem;
+}
+
+.page-hero h1 {
+  font-size: clamp(3.15rem, 5.9vw, 5.35rem);
+  max-width: 9ch;
+}
+
 .hero-actions,
 .stack-actions {
   display: flex;
@@ -294,7 +300,6 @@ li {
 }
 
 .button:hover,
-.topbar-cta:hover,
 .menu-toggle:hover {
   transform: translateY(-1px);
 }
@@ -477,6 +482,69 @@ li {
   gap: 1rem;
 }
 
+.project-cinematic,
+.project-duo,
+.archive-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.92fr);
+  gap: 1.4rem;
+  align-items: center;
+}
+
+.project-headline,
+.project-duo-copy,
+.archive-intro-copy {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.project-hero-frame {
+  min-height: 32rem;
+}
+
+.project-quote {
+  padding-top: 1rem;
+}
+
+.project-quote p {
+  max-width: 18ch;
+  color: var(--text);
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  line-height: 0.98;
+}
+
+.project-sequence {
+  display: grid;
+  gap: 1rem;
+}
+
+.sequence-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.2rem;
+  align-items: start;
+  padding: 1.55rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 100%),
+    var(--surface-soft);
+  box-shadow: var(--shadow);
+}
+
+.sequence-index {
+  color: var(--accent-soft);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.sequence-copy {
+  display: grid;
+  gap: 0.8rem;
+}
+
 .offer-grid-page {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -502,10 +570,18 @@ li {
   gap: 1rem;
 }
 
+.archive-intro {
+  align-items: end;
+}
+
+.archive-intro-note {
+  max-width: 34rem;
+}
+
 .archive-card {
   grid-column: span 4;
   display: grid;
-  gap: 0.9rem;
+  gap: 0.35rem;
   padding: 0;
   border: 0;
   background: transparent;
@@ -535,6 +611,15 @@ li {
   color: var(--text-soft);
   font-size: 0.95rem;
   font-weight: 700;
+}
+
+.archive-meta {
+  padding: 0 0.25rem;
+  color: var(--accent-soft);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
 .contact-links {
@@ -592,6 +677,14 @@ li {
   margin: 0;
 }
 
+.lightbox-controls {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  display: flex;
+  gap: 0.6rem;
+}
+
 .lightbox-image {
   max-height: 78vh;
   object-fit: contain;
@@ -601,15 +694,24 @@ li {
   box-shadow: var(--shadow);
 }
 
+.lightbox-meta {
+  margin: 1rem 0 0.35rem;
+  color: var(--accent-soft);
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
 .lightbox-caption {
-  margin-top: 1rem;
+  margin-top: 0;
   text-align: center;
 }
 
-.lightbox-close {
+.lightbox-close,
+.lightbox-nav {
   position: absolute;
-  top: 1.2rem;
-  right: 1.2rem;
   min-height: 2.7rem;
   padding: 0 1rem;
   border: 1px solid var(--line);
@@ -617,6 +719,15 @@ li {
   background: rgba(255, 255, 255, 0.05);
   color: var(--text);
   cursor: pointer;
+}
+
+.lightbox-close {
+  top: 1.2rem;
+  right: 1.2rem;
+}
+
+.lightbox-nav {
+  position: static;
 }
 
 .reveal {
@@ -639,6 +750,9 @@ li {
   .timeline-layout,
   .contact-grid,
   .home-cta,
+  .project-cinematic,
+  .project-duo,
+  .archive-intro,
   .content-grid,
   .offer-grid-page,
   .project-gallery {
@@ -666,8 +780,7 @@ li {
     grid-template-columns: auto auto;
     grid-template-areas:
       "brand toggle"
-      "nav nav"
-      "cta cta";
+      "nav nav";
     border-radius: 28px;
   }
 
@@ -694,12 +807,8 @@ li {
   }
 
   .primary-nav a,
-  .topbar-cta {
+  .menu-toggle {
     justify-content: flex-start;
-  }
-
-  .topbar-cta {
-    grid-area: cta;
   }
 
   .page-shell {

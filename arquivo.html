@@ -28,15 +28,12 @@
         </button>
         <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal">
           <a href="index.html">Início</a>
-          <a href="percurso.html">Percurso</a>
+          <a href="percurso.html">Biografia</a>
           <a href="projeto.html">Projeto</a>
           <a href="oferta.html">Oferta</a>
           <a href="arquivo.html">Arquivo</a>
           <a href="contactos.html">Contactos</a>
         </nav>
-        <a class="topbar-cta" href="assets/docs/rita-alves-bio.pdf" target="_blank" rel="noreferrer">
-          Bio PDF
-        </a>
       </div>
     </header>
 
@@ -46,8 +43,8 @@
           <p class="eyebrow">Arquivo visual</p>
           <h1>Registos de cena, corpo e composição.</h1>
           <p class="lead">
-            Seleção de imagens do trabalho performativo recente. Cada peça abre em
-            grande formato para leitura mais limpa do arquivo.
+            Seleção curatorial de imagens do trabalho performativo recente. Cada peça
+            abre em grande formato para leitura sequencial e observação mais próxima.
           </p>
         </div>
         <figure class="media-frame media-frame-portrait">
@@ -55,11 +52,25 @@
         </figure>
       </section>
 
+      <section class="archive-intro reveal">
+        <div class="archive-intro-copy">
+          <p class="eyebrow">Curadoria</p>
+          <h2>Um arquivo lido como sequência de presença, imagem e metamorfose.</h2>
+        </div>
+        <p class="archive-intro-note">
+          O conjunto organiza-se por atmosferas e intensidades: expansão, memória,
+          voz, tensão, fisicalidade e figura. Usa a navegação dentro da lightbox para
+          percorrer o arquivo como uma pequena exposição.
+        </p>
+      </section>
+
       <section class="archive-grid reveal">
         <button
           class="archive-card archive-card-large"
           type="button"
           data-lightbox-trigger
+          data-sequence="01"
+          data-group="Presença"
           data-image="assets/images/rita-gesto.jpeg"
           data-alt="Rita Alves em performance com braços abertos"
           data-caption="Presença expandida e gesto cénico."
@@ -67,6 +78,7 @@
           <span class="archive-card-inner media-frame media-frame-landscape">
             <img class="media-focus-center" src="assets/images/rita-gesto.jpeg" alt="Rita Alves em performance com braços abertos" />
           </span>
+          <span class="archive-meta">01 / Presença</span>
           <span class="archive-caption">Presença expandida</span>
         </button>
 
@@ -74,6 +86,8 @@
           class="archive-card"
           type="button"
           data-lightbox-trigger
+          data-sequence="02"
+          data-group="Memória"
           data-image="assets/images/rita-projecao.jpeg"
           data-alt="Rita Alves em performance com projeção"
           data-caption="Imagem projetada e memória em composição."
@@ -81,6 +95,7 @@
           <span class="archive-card-inner media-frame media-frame-portrait">
             <img class="media-focus-top" src="assets/images/rita-projecao.jpeg" alt="Rita Alves em performance com projeção" />
           </span>
+          <span class="archive-meta">02 / Memória</span>
           <span class="archive-caption">Imagem e memória</span>
         </button>
 
@@ -88,6 +103,8 @@
           class="archive-card"
           type="button"
           data-lightbox-trigger
+          data-sequence="03"
+          data-group="Voz"
           data-image="assets/images/rita-voz.jpeg"
           data-alt="Rita Alves em gesto vocal intenso"
           data-caption="Voz, intensidade e relação com o espaço."
@@ -95,6 +112,7 @@
           <span class="archive-card-inner media-frame media-frame-portrait">
             <img class="media-focus-top" src="assets/images/rita-voz.jpeg" alt="Rita Alves em gesto vocal intenso" />
           </span>
+          <span class="archive-meta">03 / Voz</span>
           <span class="archive-caption">Voz e intensidade</span>
         </button>
 
@@ -102,6 +120,8 @@
           class="archive-card"
           type="button"
           data-lightbox-trigger
+          data-sequence="04"
+          data-group="Tensão"
           data-image="assets/images/rita-corpo.jpeg"
           data-alt="Rita Alves em gesto expressivo sob luz vermelha"
           data-caption="Corpo como arquivo e superfície de tensão."
@@ -109,6 +129,7 @@
           <span class="archive-card-inner media-frame media-frame-portrait">
             <img class="media-focus-center" src="assets/images/rita-corpo.jpeg" alt="Rita Alves em gesto expressivo sob luz vermelha" />
           </span>
+          <span class="archive-meta">04 / Tensão</span>
           <span class="archive-caption">Corpo e tensão</span>
         </button>
 
@@ -116,6 +137,8 @@
           class="archive-card archive-card-wide"
           type="button"
           data-lightbox-trigger
+          data-sequence="05"
+          data-group="Fisicalidade"
           data-image="assets/images/rita-hero.jpeg"
           data-alt="Rita Alves no chão durante performance"
           data-caption="Fisicalidade, chão e dramaturgia do movimento."
@@ -123,6 +146,7 @@
           <span class="archive-card-inner media-frame media-frame-landscape">
             <img class="media-focus-center" src="assets/images/rita-hero.jpeg" alt="Rita Alves no chão durante performance" />
           </span>
+          <span class="archive-meta">05 / Fisicalidade</span>
           <span class="archive-caption">Fisicalidade</span>
         </button>
 
@@ -130,6 +154,8 @@
           class="archive-card"
           type="button"
           data-lightbox-trigger
+          data-sequence="06"
+          data-group="Figura"
           data-image="assets/images/rita-mascara.jpeg"
           data-alt="Rita Alves com máscara em performance"
           data-caption="Objeto, figura e estranheza."
@@ -137,6 +163,7 @@
           <span class="archive-card-inner media-frame media-frame-portrait">
             <img class="media-focus-center-right" src="assets/images/rita-mascara.jpeg" alt="Rita Alves com máscara em performance" />
           </span>
+          <span class="archive-meta">06 / Figura</span>
           <span class="archive-caption">Objeto e figura</span>
         </button>
       </section>
@@ -149,8 +176,13 @@
 
     <div class="lightbox" aria-hidden="true" role="dialog" aria-label="Visualização ampliada de imagem">
       <button class="lightbox-close" type="button" aria-label="Fechar">Fechar</button>
+      <div class="lightbox-controls">
+        <button class="lightbox-nav" type="button" data-lightbox-prev aria-label="Imagem anterior">Anterior</button>
+        <button class="lightbox-nav" type="button" data-lightbox-next aria-label="Imagem seguinte">Seguinte</button>
+      </div>
       <figure class="lightbox-figure">
         <img class="lightbox-image" src="" alt="" />
+        <p class="lightbox-meta"></p>
         <figcaption class="lightbox-caption"></figcaption>
       </figure>
     </div>

@@ -5,9 +5,13 @@ const primaryNav = document.querySelector(".primary-nav");
 const navLinks = document.querySelectorAll(".primary-nav a");
 const lightbox = document.querySelector(".lightbox");
 const lightboxImage = document.querySelector(".lightbox-image");
+const lightboxMeta = document.querySelector(".lightbox-meta");
 const lightboxCaption = document.querySelector(".lightbox-caption");
 const lightboxClose = document.querySelector(".lightbox-close");
 const lightboxTriggers = document.querySelectorAll("[data-lightbox-trigger]");
+const lightboxPrev = document.querySelector("[data-lightbox-prev]");
+const lightboxNext = document.querySelector("[data-lightbox-next]");
+let currentLightboxIndex = -1;
 
 const currentPath = window.location.pathname.split("/").pop() || "index.html";
 const normalisedPath = currentPath === "" ? "index.html" : currentPath;
@@ -95,12 +99,28 @@ const openLightbox = (button) => {
     return;
   }
 
+  currentLightboxIndex = [...lightboxTriggers].indexOf(button);
   lightboxImage.src = button.dataset.image;
   lightboxImage.alt = button.dataset.alt;
+  if (lightboxMeta) {
+    const sequence = button.dataset.sequence ?? "";
+    const group = button.dataset.group ?? "";
+    lightboxMeta.textContent = [sequence, group].filter(Boolean).join(" / ");
+  }
   lightboxCaption.textContent = button.dataset.caption;
   lightbox.classList.add("is-open");
   lightbox.setAttribute("aria-hidden", "false");
   document.body.classList.add("lightbox-open");
+};
+
+const stepLightbox = (direction) => {
+  if (currentLightboxIndex === -1 || lightboxTriggers.length === 0) {
+    return;
+  }
+
+  currentLightboxIndex =
+    (currentLightboxIndex + direction + lightboxTriggers.length) % lightboxTriggers.length;
+  openLightbox(lightboxTriggers[currentLightboxIndex]);
 };
 
 lightboxTriggers.forEach((button) => {
@@ -108,6 +128,8 @@ lightboxTriggers.forEach((button) => {
 });
 
 lightboxClose?.addEventListener("click", closeLightbox);
+lightboxPrev?.addEventListener("click", () => stepLightbox(-1));
+lightboxNext?.addEventListener("click", () => stepLightbox(1));
 
 lightbox?.addEventListener("click", (event) => {
   if (event.target === lightbox) {
@@ -118,5 +140,13 @@ lightbox?.addEventListener("click", (event) => {
 window.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     closeLightbox();
+  }
+
+  if (event.key === "ArrowLeft" && lightbox?.classList.contains("is-open")) {
+    stepLightbox(-1);
+  }
+
+  if (event.key === "ArrowRight" && lightbox?.classList.contains("is-open")) {
+    stepLightbox(1);
   }
 });
