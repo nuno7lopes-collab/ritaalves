@@ -500,6 +500,27 @@ li {
 
 .project-hero-frame {
   min-height: 32rem;
+  position: relative;
+}
+
+.project-hero-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, transparent 34%, rgba(0, 0, 0, 0.44) 100%);
+  pointer-events: none;
+}
+
+.project-still-caption {
+  position: absolute;
+  left: 1.3rem;
+  bottom: 1.15rem;
+  z-index: 1;
+  max-width: 24rem;
+  color: #f5ede3;
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 
 .project-quote {
@@ -604,6 +625,11 @@ li {
 .archive-card:hover .archive-card-inner {
   transform: translateY(-2px);
   border-color: var(--line-strong);
+}
+
+.archive-card:hover .archive-meta,
+.archive-card:hover .archive-caption {
+  color: var(--text);
 }
 
 .archive-caption {
@@ -834,15 +860,43 @@ li {
   .archive-card-wide {
     grid-column: span 12;
   }
+
+  .project-still-caption {
+    left: 1rem;
+    right: 1rem;
+    max-width: none;
+  }
 }
 
 @media (max-width: 640px) {
   h1 {
-    font-size: clamp(3rem, 14vw, 4.7rem);
+    font-size: clamp(2.7rem, 13vw, 4.2rem);
   }
 
   h2 {
     font-size: clamp(2.35rem, 10vw, 3.4rem);
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2.6rem, 12vw, 3.8rem);
+  }
+
+  .lead,
+  p,
+  li {
+    font-size: 0.98rem;
+  }
+
+  .topbar {
+    padding: 0.75rem 0.75rem 0.6rem;
+  }
+
+  .topbar-shell {
+    padding: 0.8rem 0.9rem;
+  }
+
+  section {
+    padding: 3.8rem 0;
   }
 
   .button,
